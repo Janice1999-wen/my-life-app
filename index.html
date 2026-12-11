@@ -9,6 +9,22 @@ header{display:flex;justify-content:space-between;align-items:center;margin:8px 
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h2{font-size:16px;margin:0}.section-head small{font-size:11px;color:var(--muted)}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile[data-open="budget"]{grid-column:1 / -1}.tile{border:1px solid var(--line);background:white;border-radius:18px;padding:17px 15px;text-align:left;color:var(--brown);min-height:126px;box-shadow:0 3px 12px #79552b08}.tile:active{transform:scale(.985)}.tile .ico{font-size:23px;color:var(--caramel);display:block;margin-bottom:12px}.tile b{display:block;font-size:15px;margin-bottom:5px}.tile span:last-child{font-size:11px;color:var(--muted)}
 .panel{display:none;background:white;border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:18px}.panel.active{display:block}.panel h3{font-size:17px;margin:0 0 14px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:12px;color:var(--brown);outline:none}
 .field{min-width:0;width:100%}.field input,.field select{min-width:0;max-width:100%;display:block}.field input[type="date"]#expenseDate{-webkit-appearance:none;appearance:none;width:100%;max-width:100%;min-width:0;height:46px;padding:10px 12px;font-size:16px;display:block;overflow:hidden}.primary,.secondary{border:0;border-radius:12px;padding:12px 15px;font-weight:650}.primary{background:var(--caramel);color:white;width:100%;margin-top:8px}.secondary{background:var(--yellow);color:var(--brown)}.back{background:#fff0b9;border:1px solid #f0e4d1;color:var(--brown);padding:13px 18px;border-radius:13px;font-size:18px;font-weight:750;min-height:52px;margin:0 0 14px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.stat{background:#fff9e9;border-radius:14px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:18px;margin-top:5px}.bar{height:9px;background:#f5ead8;border-radius:9px;overflow:hidden;margin:10px 0}.bar>div{height:100%;background:var(--gold);width:0;transition:width .2s}.expense-list{list-style:none;margin:12px 0 0;padding:0}.expense-list li{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #f4ecdf;padding:11px 0;font-size:13px}.expense-list small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.expense-list .amount{white-space:nowrap;font-weight:650}.result{background:#fff9e9;padding:13px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.7}.hidden{display:none!important}.footer{text-align:center;color:#b29475;font-size:10px;margin:28px 0 5px;letter-spacing:.5px}.category-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.category-chip{border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:10px;font-size:12px}.category-chip strong{display:block;margin-top:4px;font-size:14px}.filter-row{display:flex;gap:8px;align-items:center}.filter-row select{flex:1}.empty{color:var(--muted);font-size:12px;padding:12px 0}
+/* 每日記帳：欄位與紀錄在手機畫面內完整收納 */
+#budget{min-width:0;max-width:100%;overflow:hidden}
+#budget *{min-width:0}
+#budget .field{width:100%;max-width:100%}
+#budget .field input,#budget .field select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#budget .field input[type="date"]{width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;padding:10px 8px;font-size:16px}
+#budget .filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;max-width:100%}
+#budget .filter-row select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:12px;padding:10px 6px}
+#budget .summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#budget .stat{min-width:0;overflow-wrap:anywhere}
+#budget .stat strong{font-size:clamp(14px,4vw,18px);overflow-wrap:anywhere}
+#budget .expense-list li{min-width:0;max-width:100%;flex-wrap:wrap}
+#budget .expense-list li>span:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+#budget .expense-list .amount{flex:0 0 auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#budget .category-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#budget .category-chip{min-width:0;overflow-wrap:anywhere}
 @media(min-width:520px){.app{padding-top:35px}}
 </style></head>
 <body><main class="app">
@@ -17,10 +33,10 @@ header{display:flex;justify-content:space-between;align-items:center;margin:8px 
 <section id="home"><div class="section-head"><h2>選擇你想使用的工具</h2><small>YOUR DAILY TOOLS</small></div><div class="tiles">
 <button class="tile" data-open="finance"><span class="ico">◫</span><b>理財工具</b><span>存錢・投資計算</span></button>
 <button class="tile" data-open="travel"><span class="ico">✈</span><b>每月旅遊基金</b><span>目的地・存入・扣款管理</span></button>
-<button class="tile" data-open="budget"><span class="ico">◷</span><b>當月預算</b><span>每日記帳・分類統計</span></button>
+<button class="tile" data-open="budget"><span class="ico">◷</span><b>每日記帳</b><span>每日支出・分類統計</span></button>
 </div></section>
 <section class="panel" id="budget">
-<button class="back" data-home>← 返回首頁</button><h3>當月預算與每日記帳</h3>
+<button class="back" data-home>← 返回首頁</button><h3>每日記帳與預算管理</h3>
 <div class="field"><label for="monthlyIncome">本月收入（元）</label><input id="monthlyIncome" type="number" min="0" inputmode="decimal" placeholder="例如 45000"></div>
 <div class="field"><label for="monthlyBudget">本月可用預算（元）</label><input id="monthlyBudget" type="number" min="0" inputmode="decimal" placeholder="例如 20000"></div><button class="primary" id="saveBudget">儲存本月設定</button>
 <div class="summary"><div class="stat"><small>本月已支出</small><strong id="spent">NT$0</strong></div><div class="stat"><small>剩餘預算</small><strong id="remaining">NT$0</strong></div></div><div class="bar"><div id="budgetBar"></div></div><div id="budgetHint" class="date">設定預算後，這裡會顯示使用比例。</div>
